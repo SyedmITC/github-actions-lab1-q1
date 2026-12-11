@@ -1,0 +1,31 @@
+name: matrix
+#
+on:
+    push:
+    workflow_dispatch:
+        
+jobs:
+    deploy:
+        matrix:
+            os: [ubuntu-latest, windows-latest, ubuntu:alpine]
+            images :[Hello-world, Python, Node]
+    runs-on: ${{ matrix.os }}
+    steps:
+        - name: Checkout code
+          uses: actions/checkout@v4
+
+        - name: Set up Python 3.11
+          uses: actions/setup-python@v5
+          with:
+            python-version: 3.11
+
+        - name: Install dependencies
+          run: |
+            pip install -r requirements.txt
+    steps:
+        -name: Echo OS and Image
+         run: |
+            echo "Running on ${{ matrix.os }} with image ${{ matrix.images }}"
+        -name: run image on OS
+         run: |
+            echo "Running ${{ matrix.images }} on ${{ matrix.os }}"                   
